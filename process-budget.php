@@ -1,0 +1,139 @@
+<?php
+
+session_start();
+
+if (isset($_SESSION["user_id"])) {
+    
+    $mysqli = require __DIR__ . "/database.php";
+    
+    $sql = "SELECT * FROM user
+            WHERE id = {$_SESSION["user_id"]}";
+            
+    $result = $mysqli->query($sql);
+    
+    $user = $result->fetch_assoc();
+
+    $id_user = $_SESSION["user_id"];
+}
+
+$host = "localhost";
+$dbname = "login_db";
+$username = "root";
+$password = "";
+
+$conn = mysqli_connect(hostname: $host,
+                     username: $username,
+                     password: $password,
+                     database: $dbname);
+
+$budget = $_POST['budget'];
+$year = date("Y")+1;
+$quartal = $_POST['quartal'];
+
+$sql = "INSERT INTO `budget` (`user_id`, `quartal`, `budget`, `year`) 
+        VALUES ($id_user, $quartal, $budget, $year)";
+
+$run = mysqli_query($conn,$sql);
+mysqli_close($conn);
+?>
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <title>Budżet</title>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header id="up">
+        <a href="index.php" class="tilelink2"><h1>Platforma</h1></a>
+    </header> 
+        <?php session_start(); ?>
+        <nav class="navbar navbar-dark navbar-expand-lg">
+            <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainmenu" aria-controls="mainmenu" aria-expanded="false" aria-label="Toggle Navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainmenu" > 
+                <ul class="navbar-nav">
+                <?php
+                if($_SESSION["level"]==5)
+                {
+                    ?>
+                    <li class="nav-item"><a class="nav-link" href="signup.php">Dodaj konto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="delete.php">Lista kont</a></li>         
+                    <li class="nav-item"><a class="nav-link" href="logs.php">Logi</a></li>
+                    <?php
+                }
+                else if($_SESSION["level"]==4)
+                {
+                    ?>
+                    <li class="nav-item"><a class="nav-link" href="signup.php">Dodaj konto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="delete.php">Lista kont</a></li>
+                    <li class="nav-item"><a class="nav-link" href="logs.php">Logi</a></li>
+                    <?php
+                }
+                else if($_SESSION["level"]==3)
+                {
+                    ?>
+                    <li class="nav-item"><a class="nav-link" href="show-data.php">Dane</a></li>
+                    <li class="nav-item"><a class="nav-link" href="import.php">Zakupy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="show-lys.php">Pokaż zakupy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="budget.php">Budget</a></li>
+                    <?php
+                }
+                else if($_SESSION["level"]==2)
+                {
+                    ?>
+                    <li class="nav-item"><a class="nav-link" href="data.php">Wprowadź dane</a></li>
+                    <li class="nav-item"><a class="nav-link" href="show-data.php">Dane</a></li>
+                    <li class="nav-item"><a class="nav-link" href="new-clients.php">Nowi klienci</a></li> 
+                    <?php
+                }
+                else if($_SESSION["level"]==1)
+                {
+                    ?>
+
+                    <?php
+                }
+                ?>
+                
+                <li class="nav-item"><a class="nav-link" href="logout.php">Wyloguj się</a></li>
+                </ul>
+            </div>
+            </div>
+        </nav>
+            </br>
+
+<?php
+if($run)
+{
+    echo "Dane dodane poprawnie";
+    $host = "localhost";
+    $dbname = "login_db";
+    $username = "root";
+    $password = "";
+    $conn = mysqli_connect(hostname: $host, username: $username, password: $password, database: $dbname);
+
+    $x = $_SESSION["user_id"];
+
+    $sql = "INSERT INTO `logs` (`id`, `date`, `type`) 
+        VALUES ('$x', now(), 'data_entry')";
+            
+    $run = mysqli_query($conn,$sql);
+    mysqli_close($conn);
+}
+else
+{
+    echo "Dane nie zostały dodane. Spróbuj ponownie";
+}
+
+?>
+</br></br></br></br><a href="budget.php" class="tilelink3">Powrót</a>
+</body>
+</html>

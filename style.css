@@ -1,0 +1,174 @@
+body
+{
+    background-color: #1F1F1F;
+    color: #e8e8e8;
+    font-family: "Alan Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    font-size: 30px;
+}
+
+a.tilelink
+{
+    color: #e8e8e8;
+    text-decoration: none;
+    display: block;
+    width: 300px;
+    height: 110px;
+    margin: auto;
+    border-radius: 20px;
+}
+
+a.tilelink2
+{
+    color: #e8e8e8;
+    text-decoration: none;
+}
+
+a.tilelink3
+{
+    color: rgb(21, 90, 158); 
+}
+
+h1
+{
+    margin-top: 20px;
+    font-size: 100px;
+    letter-spacing: 3px;
+}
+
+h2
+{
+    margin-top: 20px;
+    font-size: 60px;
+    letter-spacing: 3px;
+}
+
+#square
+{
+    width: 300px;
+    height: 110px;
+    line-height: 110px;
+    border-radius: 25px;
+    background-color: rgb(20, 20, 136);
+    text-align: center;
+    font-size: 35px;
+    border-style: solid;
+    border-color: rgb(18, 18, 122);
+    filter: brightness(80%);
+    margin: auto;
+    margin-top: 350px;
+}
+
+#square:hover
+{
+    filter: brightness(100%);
+}
+
+#login
+{
+    font-size: 40px;
+}
+
+#form
+{
+    font-size: 30px;
+    display: inline-block;
+    margin: auto;
+    border-radius: 15px;
+}
+
+input
+{
+    width: 400px;
+    height: 40px;
+    border-radius: 15px;
+    text-align: center;
+    margin: 10px;
+    font-size: 30px;
+}
+
+select
+{
+    width: 400px;
+    height: 40px;
+    border-radius: 15px;
+    text-align: center;
+    margin: 10px;
+    font-size: 25px;
+    line-height: 10px;
+}
+
+button
+{
+    color: #e8e8e8;
+    width: 200px;
+    height: 75px;
+    line-height: 75px;
+    border-radius: 15px;
+    background-color: rgb(20, 20, 136);
+    text-align: center;
+    font-size: 25px;
+    border-style: solid;
+    border-color: rgb(18, 18, 122);
+    filter: brightness(80%);
+    margin: auto;
+}
+
+button:hover
+{
+    filter: brightness(100%);
+    cursor: pointer;
+}
+.navbar
+{
+    text-align: center;
+    margin: auto;
+    display: inline-block;
+    padding-top: 10px;
+}
+
+.navbar li
+{
+    min-width: 190px;
+}
+
+.navbar ul
+{
+    background-color: rgb(21, 21, 23);
+}
+
+.navbar a
+{
+    font-size: 20px;
+    border-left: #3d3d3d dotted 2px;
+    border-right: #3d3d3d dotted 2px;
+}
+
+div.error
+{
+    font-size: 30px;
+}
+
+.table
+{
+    background-color: #1F1F1F;
+    margin: auto;
+    padding: none;
+    text-align: center;
+}
+
+.table th
+{
+    width: auto;
+}
+
+div.import
+{
+    width: 1700px;
+    text-align: center;
+}
